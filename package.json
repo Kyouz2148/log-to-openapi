@@ -1,0 +1,37 @@
+{
+  "name": "log-to-openapi",
+  "version": "1.0.0",
+  "description": "Ferramenta CLI que intercepta requisições HTTP reais de QA ou lê logs (NDJSON/HAR) e gera OpenAPI 3.1 (JSON/YAML), coleção Postman, arquivo .http e smoke tests automatizados.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "log-to-openapi": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check ./bin/cli.js && node --check ./src/index.js && node --check ./src/redactor.js && node --check ./src/pathMatcher.js && node --check ./src/schema.js && node --check ./src/parser.js && node --check ./src/openapi.js && node --check ./src/collections.js && node --check ./src/proxy.js"
+  },
+  "keywords": [
+    "openapi",
+    "swagger",
+    "http-proxy",
+    "qa",
+    "api-documentation",
+    "postman",
+    "har",
+    "cli"
+  ],
+  "author": "Alan Godois (Kyouz)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kyouz2148/log-to-openapi.git"
+  }
+}
